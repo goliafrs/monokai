@@ -5,13 +5,17 @@ dist
 
 .vscode
 
+# >>> Локальные файлы, блок обновляется автоматически
+# Планы и заметки
 /plans
 /memory-bank
 
+# Инструкции в корне
 /AGENTS.md
 /CLAUDE.md
 /CLAUDE.local.md
 
+# Настройки инструментов
 /.claude
 /.codex
 /.agents
@@ -22,9 +26,11 @@ dist
 /.windsurfrules
 /.mcp.json
 
+# Из .github только инструкции, workflows остаются в Git
 /.github/instructions
 /.github/skills
 /.github/prompts
 /.github/agents
 /.github/chatmodes
 /.github/copilot-instructions.md
+# <<< Локальные файлы
