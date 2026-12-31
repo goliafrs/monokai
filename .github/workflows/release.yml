@@ -1,6 +1,3 @@
-# Выпуск версии: npm version patch --no-git-tag-version, коммит, push в main.
-# Без новой версии в package.json шаги публикации пропускаются. Упавший запуск
-# можно повторить: уже опубликованная версия второй раз не публикуется.
 name: Release
 on:
   push:
@@ -19,7 +16,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      # Вход в Marketplace через Trusted Publishing, без токена
       id-token: write
     steps:
       - name: Checkout

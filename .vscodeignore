@@ -1,15 +1,12 @@
-# Репозиторий и сборка
 .editorconfig
 .github
 .gitignore
 .markdownlint-cli2.jsonc
 
-# Картинки README, он берёт их по ссылкам с GitHub
 example-html.png
 example-js.png
 example-scss.png
 
-# Из .gitignore: vsce его не читает, пути здесь без начального /
 **/.DS_Store
 **/node_modules
 **/dist
