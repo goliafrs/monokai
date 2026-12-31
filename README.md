@@ -46,6 +46,8 @@ JS example code:
 
 ## Credits
 
+- [x] Based on Monokai by [Wimer Hazenberg](https://monokai.com)
+- [x] Started from [Monokai Dark Soda](https://github.com/jonatansberg/Monokai-Dark-Soda.tmTheme)
 - [x] Tested by [Equals182](https://github.com/Equals182)
 - [x] Tested by [TheFirstAvenger](https://github.com/TheFirstAvenger)
 
