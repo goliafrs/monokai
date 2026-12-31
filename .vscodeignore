@@ -3,8 +3,6 @@
 .github
 .gitignore
 .markdownlint-cli2.jsonc
-.releaserc
-pnpm-lock.yaml
 
 # Картинки README, он берёт их по ссылкам с GitHub
 example-html.png
