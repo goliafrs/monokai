@@ -1,13 +1,17 @@
+# Выпуск версии: npm version patch --no-git-tag-version, коммит, push в main.
+# Без новой версии в package.json шаги публикации пропускаются. Упавший запуск
+# можно повторить: уже опубликованная версия второй раз не публикуется.
 name: Release
 on:
   push:
     branches:
       - main
-    tags:
-      - "*"
+    paths:
+      - package.json
 
-permissions:
-  contents: read
+permissions: {}
+
+concurrency: release
 
 jobs:
   release:
@@ -15,49 +19,34 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      issues: write
-      pull-requests: write
+      # Вход в Marketplace через Trusted Publishing, без токена
       id-token: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          persist-credentials: false
+      - name: Check version
+        id: version
+        run: |
+          tag="v$(jq --exit-status --raw-output .version package.json)"
+          existing=$(git ls-remote --tags origin "refs/tags/$tag")
+          if [[ -n $existing ]]; then
+            echo "$tag уже выпущена, релизить нечего"
+          else
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          fi
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        if: steps.version.outputs.tag
+        uses: actions/setup-node@v7
         with:
-          node-version: "latest"
-      - name: Install pnpm
-        run: npm install -g pnpm
-      - name: Install dependencies
-        run: pnpm install
-      - name: Audit signatures
-        run: npm audit signatures
-      - name: Release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx semantic-release
-
-  deploy:
-    needs: release
-    name: Deploy
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          ref: 'refs/heads/main'
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "latest"
-      - name: Install pnpm
-        run: npm install -g pnpm
-      - name: Install dependencies
-        run: pnpm install
+          node-version: lts/*
       - name: Publish to Visual Studio Marketplace
-        uses: HaaLeo/publish-vscode-extension@v1
-        with:
-          pat: ${{ secrets.VS_MARKETPLACE_TOKEN }}
-          registryUrl: https://marketplace.visualstudio.com
+        if: steps.version.outputs.tag
+        run: npx --yes @vscode/vsce@4.1.1 publish --oidc --skip-duplicate --no-dependencies
+      - name: Create GitHub release
+        if: steps.version.outputs.tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --generate-notes
