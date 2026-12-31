@@ -1,9 +1,32 @@
+# Репозиторий и сборка
 .editorconfig
-.github/**
+.github
 .gitignore
+.markdownlint-cli2.jsonc
 .releaserc
-node_modules/**
 pnpm-lock.yaml
+
+# Картинки README, он берёт их по ссылкам с GitHub
 example-html.png
 example-js.png
 example-scss.png
+
+# Из .gitignore: vsce его не читает, пути здесь без начального /
+**/.DS_Store
+**/node_modules
+**/dist
+**/.vscode
+plans
+memory-bank
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+.claude
+.codex
+.agents
+.cline
+.clinerules
+.cursor
+.cursorrules
+.windsurfrules
+.mcp.json
